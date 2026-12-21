@@ -3,7 +3,7 @@ description: >-
   Threefold Studio shared Dart helpers: one app clock with dev time travel,
   calendar dates and day keys, place time zones, money in integer cents, US
   phone formatting and copy style checks. Pure Dart, no Flutter.
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 repository: https://github.com/Threefold-Studio/threefoldpackages
 

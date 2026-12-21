@@ -14,7 +14,7 @@ dependencies:
     git:
       url: https://github.com/Threefold-Studio/threefoldpackages.git
       path: packages/threefold_ui
-      ref: v0.1.0
+      ref: v0.2.0
 ```
 
 Always pin a tag, never a branch.
@@ -151,3 +151,40 @@ flutter test
 ```
 
 Widget tests check sizes, semantics labels and Flutter's tap target, labelled tap target and text contrast guidelines.
+
+## Motion (R11.27, R11.28, R11.53, R11.57)
+
+Put the app's motion settings above its router once. Every animation reads its durations from `Motion.of(context)`, which hands out zero durations when the person asked for less motion.
+
+```dart
+Motion(
+  tokens: const MotionTokens(standard: Duration(milliseconds: 220)),
+  child: app,
+)
+
+AnimatedContainer(duration: Motion.of(context).standard, curve: Motion.of(context).curve, ...)
+```
+
+Packages that do not follow Reduce Motion themselves (flutter_animate, motor, lottie, rive, confetti) go through the one gate:
+
+```dart
+Motion.gate(context, child: card, animate: (c) => c.animate().fadeIn())
+```
+
+## Feel: haptics and sounds (R11.54)
+
+One `Feel` per app, created at start with the saved Sounds and Haptics switches. Widgets call `feel.play(FeelEvent.success)`; nothing else calls `HapticFeedback` or an audio player.
+
+```dart
+final settings = FeelSettings(sounds: savedSounds, haptics: savedHaptics)
+  ..addListener(saveFeelSwitches);
+final feel = Feel(
+  settings: settings,
+  tokens: const FeelTokens(
+    haptics: FeelTokens.full, // or gentle, or informational (R11.54 table)
+    sounds: {FeelEvent.success: 'chime', FeelEvent.celebrate: 'fanfare'},
+  ),
+  player: AppSoundPlayer(), // the app's flutter_soloud player, Ambient category
+  hapticsBlocked: () => cameraInUse,
+);
+```

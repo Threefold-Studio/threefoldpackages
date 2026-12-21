@@ -5,5 +5,7 @@ library;
 
 export 'src/buttons.dart';
 export 'src/dev.dart';
+export 'src/feel.dart';
+export 'src/motion.dart';
 export 'src/permission_explainer.dart';
 export 'src/states.dart';
