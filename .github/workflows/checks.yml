@@ -31,5 +31,35 @@ jobs:
       - name: threefold_game_kit
         working-directory: packages/threefold_game_kit
         run: flutter pub get && dart analyze --fatal-infos && flutter test
+  # This repository is public (Seth, November 18, 2026; reconfirmed December 21,
+  # 2026), and GitHub does not let a public repository call a reusable workflow
+  # stored in a private one, so the studio's shared secret scan
+  # (studiotemplate/.github/workflows/shared-secret-scan.yml) is copied here.
+  # Keep the two in step: same gitleaks version, checksum and command.
   secrets:
-    uses: Threefold-Studio/studiotemplate/.github/workflows/shared-secret-scan.yml@v1
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.18.4
+      GITLEAKS_SHA256: ba6dbb656933921c775ee5a2d1c13a91046e7952e9d919f9bac4cec61d628e7d
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$f" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$f"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan this branch's full history
+        run: |
+          set -euo pipefail
+          # Every commit reachable from the checked-out commit (for a pull
+          # request, main plus the pull request's own commits), but not other
+          # branches, so a false positive on one branch cannot fail another
+          # (SOP R4.17). A .gitleaksignore at the repo root (fingerprints) is
+          # read automatically; add a known false positive there on main with
+          # a "# reason" line above it, appending, never replacing the file.
+          # --verbose prints each finding (file, commit, rule, fingerprint);
+          # --redact hides the secret value itself.
+          "$RUNNER_TEMP/gitleaks" detect --source . --log-opts="--full-history HEAD" --redact --verbose --no-banner --exit-code 1
