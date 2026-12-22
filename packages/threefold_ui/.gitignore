@@ -6,3 +6,7 @@ android/local.properties
 android/.gradle/
 ios/.build/
 ios/**/.swiftpm/
+# Written by flutter pub get and flutter test in this plugin package; not part of it.
+android/app/
+ios/Flutter/
+ios/Runner/
