@@ -4,7 +4,7 @@ Shared Flutter widgets for Threefold Studio apps: the DEV ribbon and Dev control
 
 No brand is baked in. Every string and colour comes from the app; colours left out fall back to the app's `Theme`. The one fixed colour is the dev orange, which by design no app palette uses.
 
-Works with Flutter 3.19 or later (Dart 3.3 or later). It has no dependencies beyond Flutter (and `meta`, which ships with it). Since 0.3.0 it is a Flutter plugin: the comfort signals have a small iOS side (iOS 15 or later) and Android side (API 24 or later), and apps need no setup for them.
+Works with Flutter 3.41 or later (Dart 3.11 or later); 0.3.0 raised this from Flutter 3.19 because its iOS Swift package needs the `FlutterFramework` package, which Flutter 3.41 introduced. Apps on an older Flutter stay on v0.2.0. It has no dependencies beyond Flutter (and `meta`, which ships with it). Since 0.3.0 it is a Flutter plugin: the comfort signals have a small iOS side (iOS 15 or later) and Android side (API 24 or later), and apps need no setup for them.
 
 ## Add it
 
@@ -139,7 +139,7 @@ Icons are decorative and hidden from screen readers; titles are marked as header
 
 ## A note on the Material import
 
-Flutter 3.47 deprecated `package:flutter/material.dart` in favour of `package:material_ui`. This package still supports Flutter 3.19, so it keeps the framework import with an `ignore` comment. Moving to `material_ui` will be a major version (v1) once every app is on a new enough Flutter.
+Flutter 3.47 deprecated `package:flutter/material.dart` in favour of `package:material_ui`. This package still supports Flutter 3.41, which has no `material_ui`, so it keeps the framework import with an `ignore` comment. Moving to `material_ui` will be a major version (v1) once every app is on a new enough Flutter.
 
 
 ## Motion (R11.27, R11.28, R11.53, R11.57)
