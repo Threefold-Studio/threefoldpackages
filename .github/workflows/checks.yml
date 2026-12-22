@@ -22,6 +22,10 @@ jobs:
             got=$(sed -nE 's/^version:[[:space:]]*([^[:space:]]+).*/\1/p' "$p")
             [ "$got" = "$ver" ] || { echo "$p is $got, RELEASE_VERSION is $ver" >&2; exit 1; }
           done
+          # threefold_ui's iOS and Android sides carry the version too.
+          for f in packages/threefold_ui/ios/threefold_ui.podspec packages/threefold_ui/android/build.gradle.kts; do
+            grep -Eq "version[[:space:]]*=[[:space:]]*['\"]${ver}['\"]" "$f" || { echo "$f does not say version $ver" >&2; exit 1; }
+          done
       - name: threefold_kit (pure Dart)
         working-directory: packages/threefold_kit
         run: dart pub get && dart analyze --fatal-infos && dart test
