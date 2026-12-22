@@ -1,7 +1,4 @@
-// Flutter 3.47 moved Material to package:material_ui. This package still
-// supports Flutter 3.19, so it keeps the framework import for now.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The glove tap target: 60 by 60 points (SOP R11.5, Spec Section 9 in
 /// ThrottleEDGE). For apps used with gloves, in motion, or half asleep.

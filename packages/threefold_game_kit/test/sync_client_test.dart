@@ -171,8 +171,7 @@ void main() {
     expect(c.acknowledged, {'coins': 200});
   });
 
-  test('a reset during a sync is not undone when that sync answers',
-      () async {
+  test('a reset during a sync is not undone when that sync answers', () async {
     final t = FakeTransport((_) => {})..gate = Completer<void>();
     final c =
         SyncClient(transport: t, clock: clock, store: MemoryKeyValueStore());
@@ -184,8 +183,7 @@ void main() {
     expect(c.deltaFor({'level': 5}), {'level': 5});
   });
 
-  test('a sync after a reset sends its own request, not the old one',
-      () async {
+  test('a sync after a reset sends its own request, not the old one', () async {
     final t = FakeTransport((b) => {'progress': b['progress']})
       ..gate = Completer<void>();
     final c =

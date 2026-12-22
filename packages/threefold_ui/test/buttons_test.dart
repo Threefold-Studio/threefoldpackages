@@ -1,6 +1,5 @@
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:threefold_ui/threefold_ui.dart';
 
 import 'helpers.dart';
@@ -30,8 +29,9 @@ void main() {
       });
     }
 
-    testWidgets('screen readers hear the semantic label, and can tap',
-        (tester) async {
+    testWidgets('screen readers hear the semantic label, and can tap', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
       var taps = 0;
       await pumpApp(
@@ -69,10 +69,11 @@ void main() {
       expect(
         tester.getSemantics(find.byType(GloveButton)),
         matchesSemantics(
-            label: 'Start',
-            isButton: true,
-            hasEnabledState: true,
-            isEnabled: false),
+          label: 'Start',
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: false,
+        ),
       );
       handle.dispose();
     });
@@ -93,8 +94,12 @@ void main() {
         ),
       );
       expect(tester.getSize(find.byType(FilledButton)).width, 300);
-      final material = tester.widget<Material>(find.descendant(
-          of: find.byType(FilledButton), matching: find.byType(Material)));
+      final material = tester.widget<Material>(
+        find.descendant(
+          of: find.byType(FilledButton),
+          matching: find.byType(Material),
+        ),
+      );
       expect(material.color, const Color(0xFF174273));
     });
 
@@ -102,16 +107,26 @@ void main() {
       await pumpApp(
         tester,
         GloveButton(
-            label: 'X', semanticLabel: 'Close', onPressed: () {}, minSize: 86),
+          label: 'X',
+          semanticLabel: 'Close',
+          onPressed: () {},
+          minSize: 86,
+        ),
       );
-      expect(tester.getSize(find.byType(FilledButton)).height,
-          greaterThanOrEqualTo(86));
+      expect(
+        tester.getSize(find.byType(FilledButton)).height,
+        greaterThanOrEqualTo(86),
+      );
     });
 
     test('below 60 is refused', () {
       expect(
         () => GloveButton(
-            label: 'X', semanticLabel: 'X', onPressed: () {}, minSize: 44),
+          label: 'X',
+          semanticLabel: 'X',
+          onPressed: () {},
+          minSize: 44,
+        ),
         throwsAssertionError,
       );
     });
@@ -142,7 +157,10 @@ void main() {
       await pumpApp(
         tester,
         LabeledIconButton(
-            icon: Icons.close, semanticLabel: 'Close', onPressed: () {}),
+          icon: Icons.close,
+          semanticLabel: 'Close',
+          onPressed: () {},
+        ),
       );
       expect(tester.getSize(find.byType(IconButton)), const Size(48, 48));
       await expectAccessible(tester);
@@ -176,12 +194,20 @@ void main() {
     test('a glove icon button below 60 is refused', () {
       expect(
         () => GloveIconButton(
-            icon: Icons.close, semanticLabel: 'X', onPressed: () {}, size: 50),
+          icon: Icons.close,
+          semanticLabel: 'X',
+          onPressed: () {},
+          size: 50,
+        ),
         throwsAssertionError,
       );
       expect(
         () => LabeledIconButton(
-            icon: Icons.close, semanticLabel: 'X', onPressed: () {}, size: 40),
+          icon: Icons.close,
+          semanticLabel: 'X',
+          onPressed: () {},
+          size: 40,
+        ),
         throwsAssertionError,
       );
     });

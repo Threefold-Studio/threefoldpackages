@@ -70,14 +70,13 @@ class ComfortSignals {
     ThermalLevel? thermal,
     bool? reduceMotion,
     bool? highContrast,
-  }) =>
-      ComfortSignals(
-        reduceTransparency: reduceTransparency ?? this.reduceTransparency,
-        lowPowerMode: lowPowerMode ?? this.lowPowerMode,
-        thermal: thermal ?? this.thermal,
-        reduceMotion: reduceMotion ?? this.reduceMotion,
-        highContrast: highContrast ?? this.highContrast,
-      );
+  }) => ComfortSignals(
+    reduceTransparency: reduceTransparency ?? this.reduceTransparency,
+    lowPowerMode: lowPowerMode ?? this.lowPowerMode,
+    thermal: thermal ?? this.thermal,
+    reduceMotion: reduceMotion ?? this.reduceMotion,
+    highContrast: highContrast ?? this.highContrast,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -90,10 +89,16 @@ class ComfortSignals {
 
   @override
   int get hashCode => Object.hash(
-      reduceTransparency, lowPowerMode, thermal, reduceMotion, highContrast);
+    reduceTransparency,
+    lowPowerMode,
+    thermal,
+    reduceMotion,
+    highContrast,
+  );
 
   @override
-  String toString() => 'ComfortSignals(reduceTransparency: '
+  String toString() =>
+      'ComfortSignals(reduceTransparency: '
       '$reduceTransparency, lowPowerMode: $lowPowerMode, thermal: '
       '${thermal.name}, reduceMotion: $reduceMotion, highContrast: '
       '$highContrast)';
@@ -115,16 +120,16 @@ class ComfortSignals {
 class DeviceComfort extends ChangeNotifier {
   /// Reads the real phone. [binaryMessenger] is for tests.
   DeviceComfort({BinaryMessenger? binaryMessenger})
-      : _messenger = binaryMessenger,
-        _fixed = false,
-        _value = ComfortSignals.none;
+    : _messenger = binaryMessenger,
+      _fixed = false,
+      _value = ComfortSignals.none;
 
   /// Never touches the platform: for tests, previews and widgetbook. Change
   /// the value with [debugSetValue].
   DeviceComfort.fixed([ComfortSignals value = ComfortSignals.none])
-      : _messenger = null,
-        _fixed = true,
-        _value = _phoneOnly(value);
+    : _messenger = null,
+      _fixed = true,
+      _value = _phoneOnly(value);
 
   final BinaryMessenger? _messenger;
   final bool _fixed;
@@ -187,11 +192,13 @@ class DeviceComfort extends ChangeNotifier {
     _apply(reading);
   }
 
-  void _apply(ComfortReading reading) => _set(ComfortSignals(
-        reduceTransparency: reading.reduceTransparency,
-        lowPowerMode: reading.lowPowerMode,
-        thermal: reading.thermal,
-      ));
+  void _apply(ComfortReading reading) => _set(
+    ComfortSignals(
+      reduceTransparency: reading.reduceTransparency,
+      lowPowerMode: reading.lowPowerMode,
+      thermal: reading.thermal,
+    ),
+  );
 
   void _set(ComfortSignals value) {
     if (_disposed || value == _value) return;

@@ -1,7 +1,4 @@
-// Flutter 3.47 moved Material to package:material_ui. This package still
-// supports Flutter 3.19, so it keeps the framework import for now.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Safety orange for every dev and testing control (SOP R5.4). No app
 /// palette uses it, so a dev control can never pass for a real one.
@@ -149,8 +146,10 @@ class DevSectionHeader extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: (style ?? const TextStyle())
-                    .copyWith(color: kDevInk, fontWeight: FontWeight.w700),
+                style: (style ?? const TextStyle()).copyWith(
+                  color: kDevInk,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],

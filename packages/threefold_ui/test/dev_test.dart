@@ -1,6 +1,5 @@
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:threefold_ui/threefold_ui.dart';
 
 import 'helpers.dart';
@@ -19,59 +18,70 @@ void main() {
 
   group('DevBanner', () {
     testWidgets('shows the ribbon only when enabled', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        builder: devBannerBuilder(enabled: true),
-        debugShowCheckedModeBanner: false,
-        home: const Text('Home'),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: devBannerBuilder(enabled: true),
+          debugShowCheckedModeBanner: false,
+          home: const Text('Home'),
+        ),
+      );
       final banner = tester.widget<Banner>(find.byType(Banner));
       expect(banner.message, 'DEV');
       expect(banner.color, kDevOrange);
       expect(banner.textStyle.color, kDevInk);
       expect(find.text('Home'), findsOneWidget);
 
-      await tester.pumpWidget(MaterialApp(
-        builder: devBannerBuilder(enabled: false),
-        debugShowCheckedModeBanner: false,
-        home: const Text('Home'),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: devBannerBuilder(enabled: false),
+          debugShowCheckedModeBanner: false,
+          home: const Text('Home'),
+        ),
+      );
       expect(find.byType(Banner), findsNothing);
       expect(find.text('Home'), findsOneWidget);
     });
 
     testWidgets('reads DEV: FREE while Force Free is on', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        builder: devBannerBuilder(enabled: true, message: 'DEV: FREE'),
-        debugShowCheckedModeBanner: false,
-        home: const SizedBox(),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: devBannerBuilder(enabled: true, message: 'DEV: FREE'),
+          debugShowCheckedModeBanner: false,
+          home: const SizedBox(),
+        ),
+      );
       expect(tester.widget<Banner>(find.byType(Banner)).message, 'DEV: FREE');
     });
 
     testWidgets('chains an inner builder', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        builder: devBannerBuilder(
-          enabled: true,
-          inner: (context, child) => ColoredBox(
-            key: const Key('inner'),
-            color: Colors.white,
-            child: child,
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: devBannerBuilder(
+            enabled: true,
+            inner: (context, child) => ColoredBox(
+              key: const Key('inner'),
+              color: Colors.white,
+              child: child,
+            ),
           ),
+          debugShowCheckedModeBanner: false,
+          home: const Text('Home'),
         ),
-        debugShowCheckedModeBanner: false,
-        home: const Text('Home'),
-      ));
+      );
       expect(find.byKey(const Key('inner')), findsOneWidget);
       expect(
-          find.descendant(
-              of: find.byType(Banner),
-              matching: find.byKey(const Key('inner'))),
-          findsOneWidget);
+        find.descendant(
+          of: find.byType(Banner),
+          matching: find.byKey(const Key('inner')),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('works without a Directionality above it', (tester) async {
-      await tester
-          .pumpWidget(const DevBanner(enabled: true, child: SizedBox()));
+      await tester.pumpWidget(
+        const DevBanner(enabled: true, child: SizedBox()),
+      );
       expect(find.byType(Banner), findsOneWidget);
     });
   });
@@ -93,12 +103,16 @@ void main() {
       expect(icon.color, kDevOrange);
       final tile = tester.widget<ListTile>(find.byType(ListTile));
       expect(tile.tileColor, kDevOrange.withAlpha(24));
-      expect(find.bySemanticsLabel(RegExp(r'Add 500 coins \(Dev\)')),
-          findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp(r'Add 500 coins \(Dev\)')),
+        findsOneWidget,
+      );
       await tester.tap(find.byType(DevTile));
       expect(taps, 1);
-      expect(tester.getSize(find.byType(ListTile)).height,
-          greaterThanOrEqualTo(48));
+      expect(
+        tester.getSize(find.byType(ListTile)).height,
+        greaterThanOrEqualTo(48),
+      );
     });
 
     testWidgets('with a trailing control', (tester) async {
@@ -114,8 +128,9 @@ void main() {
     });
   });
 
-  testWidgets('DevSectionHeader is a header with the SOP wording',
-      (tester) async {
+  testWidgets('DevSectionHeader is a header with the SOP wording', (
+    tester,
+  ) async {
     final handle = tester.ensureSemantics();
     await pumpApp(tester, const DevSectionHeader());
     expect(find.text(kDevSectionTitle), findsOneWidget);

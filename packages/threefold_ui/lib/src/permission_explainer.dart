@@ -1,7 +1,4 @@
-// Flutter 3.47 moved Material to package:material_ui. This package still
-// supports Flutter 3.19, so it keeps the framework import for now.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'buttons.dart';
 
@@ -38,9 +35,9 @@ class PermissionExplainer extends StatelessWidget {
     this.buttonTextColor,
     this.maxWidth = 480,
   }) : assert(
-          (notNowLabel == null) == (onNotNow == null),
-          'Pass notNowLabel and onNotNow together',
-        );
+         (notNowLabel == null) == (onNotNow == null),
+         'Pass notNowLabel and onNotNow together',
+       );
 
   /// One line: "Turn on location for ride alerts".
   final String headline;

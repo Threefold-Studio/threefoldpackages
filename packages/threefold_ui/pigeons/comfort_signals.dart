@@ -7,15 +7,15 @@
 // The generated Dart, Swift and Kotlin files are checked in.
 import 'package:pigeon/pigeon.dart';
 
-@ConfigurePigeon(PigeonOptions(
-  dartOut: 'lib/src/comfort_signals.g.dart',
-  dartPackageName: 'threefold_ui',
-  kotlinOut:
-      'android/src/main/kotlin/co/threefoldstudio/threefold_ui/ComfortSignals.g.kt',
-  kotlinOptions: KotlinOptions(package: 'co.threefoldstudio.threefold_ui'),
-  swiftOut: 'ios/threefold_ui/Sources/threefold_ui/ComfortSignals.g.swift',
-))
-
+@ConfigurePigeon(
+  PigeonOptions(
+    dartOut: 'lib/src/comfort_signals.g.dart',
+    dartPackageName: 'threefold_ui',
+    kotlinOut: 'android/src/main/kotlin/co/threefoldstudio/threefold_ui/ComfortSignals.g.kt',
+    kotlinOptions: KotlinOptions(package: 'co.threefoldstudio.threefold_ui'),
+    swiftOut: 'ios/threefold_ui/Sources/threefold_ui/ComfortSignals.g.swift',
+  ),
+)
 /// How hot the phone is, in iOS's four steps. Android's seven thermal
 /// statuses are folded into these on the Android side.
 enum ThermalLevel { nominal, fair, serious, critical }

@@ -67,16 +67,15 @@ class MotionTokens {
     Curve? curve,
     Curve? enterCurve,
     Curve? exitCurve,
-  }) =>
-      MotionTokens(
-        quick: quick ?? this.quick,
-        standard: standard ?? this.standard,
-        emphasis: emphasis ?? this.emphasis,
-        stagger: stagger ?? this.stagger,
-        curve: curve ?? this.curve,
-        enterCurve: enterCurve ?? this.enterCurve,
-        exitCurve: exitCurve ?? this.exitCurve,
-      );
+  }) => MotionTokens(
+    quick: quick ?? this.quick,
+    standard: standard ?? this.standard,
+    emphasis: emphasis ?? this.emphasis,
+    stagger: stagger ?? this.stagger,
+    curve: curve ?? this.curve,
+    enterCurve: enterCurve ?? this.enterCurve,
+    exitCurve: exitCurve ?? this.exitCurve,
+  );
 }
 
 /// Puts an app's [MotionTokens] in the tree, usually once above the app's
@@ -119,8 +118,7 @@ class Motion extends InheritedWidget {
     BuildContext context, {
     required Widget child,
     required Widget Function(Widget child) animate,
-  }) =>
-      enabled(context) ? animate(child) : child;
+  }) => enabled(context) ? animate(child) : child;
 
   @override
   bool updateShouldNotify(Motion oldWidget) => tokens != oldWidget.tokens;

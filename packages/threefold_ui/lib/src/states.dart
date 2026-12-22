@@ -1,7 +1,4 @@
-// Flutter 3.47 moved Material to package:material_ui. This package still
-// supports Flutter 3.19, so it keeps the framework import for now.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'buttons.dart';
 
@@ -114,9 +111,9 @@ class ErrorState extends StatelessWidget {
     this.messageStyle,
     this.retryMinSize = kMinTap,
   }) : assert(
-          (onRetry == null) == (retryLabel == null),
-          'Pass onRetry and retryLabel together',
-        );
+         (onRetry == null) == (retryLabel == null),
+         'Pass onRetry and retryLabel together',
+       );
 
   final String title;
   final String message;
@@ -168,9 +165,9 @@ class StaleBanner extends StatelessWidget {
     this.backgroundColor,
     this.foregroundColor,
   }) : assert(
-          (onRetry == null) == (retryLabel == null),
-          'Pass onRetry and retryLabel together',
-        );
+         (onRetry == null) == (retryLabel == null),
+         'Pass onRetry and retryLabel together',
+       );
 
   final String message;
   final VoidCallback? onRetry;
@@ -308,10 +305,7 @@ class _StateBody extends StatelessWidget {
                 ),
               ),
             ),
-            if (action != null) ...[
-              const SizedBox(height: 20),
-              action!,
-            ],
+            if (action != null) ...[const SizedBox(height: 20), action!],
           ],
         ),
       ),

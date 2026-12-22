@@ -4,7 +4,7 @@ description: >-
   time travel and server skew, a save store with schema, backup and
   quarantine, lives, daily rewards and streaks, season pass, sky clock and a
   sync client. Games pass in every name, number and reward.
-version: 0.3.0
+version: 1.0.0
 publish_to: none
 
 environment:
