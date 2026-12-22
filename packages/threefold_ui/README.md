@@ -4,7 +4,7 @@ Shared Flutter widgets for Threefold Studio apps: the DEV ribbon and Dev control
 
 No brand is baked in. Every string and colour comes from the app; colours left out fall back to the app's `Theme`. The one fixed colour is the dev orange, which by design no app palette uses.
 
-Works with Flutter 3.41 or later (Dart 3.11 or later); 0.3.0 raised this from Flutter 3.19 because its iOS Swift package needs the `FlutterFramework` package, which Flutter 3.41 introduced. Apps on an older Flutter stay on v0.2.0. It has no dependencies beyond Flutter (and `meta`, which ships with it). Since 0.3.0 it is a Flutter plugin: the comfort signals have a small iOS side (iOS 15 or later) and Android side (API 24 or later), and apps need no setup for them.
+Works with Flutter 3.47 or later (Dart 3.13 or later) and is built on `package:material_ui` (SOP R1.5), so the app must use `material_ui` too: its `MaterialApp`, `Scaffold` and `Theme`. Apps not ready for that stay on v0.3.0 (Flutter 3.41 or later, `package:flutter/material.dart`). It depends on Flutter, `material_ui` and `meta` (which ships with Flutter). Since 0.3.0 it is a Flutter plugin: the comfort signals have a small iOS side (iOS 15 or later) and Android side (API 24 or later), and apps need no setup for them.
 
 ## Add it
 
@@ -14,7 +14,7 @@ dependencies:
     git:
       url: https://github.com/Threefold-Studio/threefoldpackages.git
       path: packages/threefold_ui
-      ref: v0.3.0
+      ref: v1.0.0
 ```
 
 Always pin a tag, never a branch.
@@ -137,9 +137,9 @@ StaleBanner(
 
 Icons are decorative and hidden from screen readers; titles are marked as headers; error and stale text is a live region so a screen reader announces it.
 
-## A note on the Material import
+## The Material import
 
-Flutter 3.47 deprecated `package:flutter/material.dart` in favour of `package:material_ui`. This package still supports Flutter 3.41, which has no `material_ui`, so it keeps the framework import with an `ignore` comment. Moving to `material_ui` will be a major version (v1) once every app is on a new enough Flutter.
+Flutter 3.47 deprecated `package:flutter/material.dart` in favour of `package:material_ui`. Since 1.0.0 every widget here imports `material_ui`, the same library the app uses (SOP R1.5). The two libraries are separate: a `material_ui` `Scaffold` gives a `material_ui` `Material` and `Theme`, which a `flutter/material` widget cannot see. Before 1.0.0, `DevTile` threw "No Material widget found" inside a `material_ui` app and the buttons ignored the app's `material_ui` theme. An app that still imports `package:flutter/material.dart` stays on v0.3.0 until it moves.
 
 
 ## Motion (R11.27, R11.28, R11.53, R11.57)

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0
+
+Breaking: threefold_ui is built on `package:material_ui` (SOP R1.5). Apps must use `material_ui` (its `MaterialApp`, `Scaffold` and `Theme`) and Flutter 3.47 or later (Dart 3.13 or later). Apps not ready stay on v0.3.0.
+
+- Every widget imports `package:material_ui/material_ui.dart` instead of the deprecated `package:flutter/material.dart`, and the `ignore: deprecated_member_use` comments are gone. Inside a `material_ui` app, `DevTile` no longer throws "No Material widget found", and `GloveButton`, `LabeledIconButton`, `GloveIconButton`, the permission explainer and the async states now take their colours from the app's `material_ui` theme.
+- New dependency: `material_ui` ^1.14.0. Minimum raised to Flutter 3.47 and Dart 3.13 to match it.
+- No public API changed: every widget, constructor and parameter is the same as 0.3.0.
+- New tests host every public widget inside a `material_ui` `MaterialApp` and `Scaffold`.
+
 ## 0.3.0
 
 The comfort signals Flutter does not give (SOP R11.37, R11.41, R11.57). threefold_ui is now a Flutter plugin with an iOS (Swift) and Android (Kotlin) side, generated with `pigeon` from `pigeons/comfort_signals.dart`. Apps need no setup beyond `flutter pub get`; nothing is asked of the person and no permission is needed.

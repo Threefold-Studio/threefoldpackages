@@ -1,14 +1,14 @@
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:threefold_ui/threefold_ui.dart';
 
 import 'helpers.dart';
 
 void main() {
   group('EmptyState', () {
-    testWidgets('title, message and action; icon is decorative',
-        (tester) async {
+    testWidgets('title, message and action; icon is decorative', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
       await pumpApp(
         tester,
@@ -17,16 +17,18 @@ void main() {
           title: 'Nothing posted yet',
           message: 'The PTO has not posted anything in the last 7 days.',
           action: GloveButton(
-              label: 'Show Older',
-              semanticLabel: 'Show older posts',
-              onPressed: () {}),
+            label: 'Show Older',
+            semanticLabel: 'Show older posts',
+            onPressed: () {},
+          ),
         ),
       );
       expect(find.text('Nothing posted yet'), findsOneWidget);
       expect(find.byType(GloveButton), findsOneWidget);
       expect(
         find.bySemanticsLabel(
-            RegExp(r'Nothing posted yet\nThe PTO has not posted anything')),
+          RegExp(r'Nothing posted yet\nThe PTO has not posted anything'),
+        ),
         findsOneWidget,
       );
       expect(find.bySemanticsLabel('Show older posts'), findsOneWidget);
@@ -40,13 +42,16 @@ void main() {
       await pumpApp(
         tester,
         const EmptyState(
-            title: 'T',
-            message: 'M',
-            icon: Icons.inbox,
-            iconColor: Color(0xFF5C6E4F)),
+          title: 'T',
+          message: 'M',
+          icon: Icons.inbox,
+          iconColor: Color(0xFF5C6E4F),
+        ),
       );
-      expect(tester.widget<Icon>(find.byType(Icon)).color,
-          const Color(0xFF5C6E4F));
+      expect(
+        tester.widget<Icon>(find.byType(Icon)).color,
+        const Color(0xFF5C6E4F),
+      );
     });
   });
 
@@ -64,11 +69,13 @@ void main() {
       expect(find.bySemanticsLabel('Loading the calendar'), findsOneWidget);
       expect(find.text('One moment'), findsOneWidget);
       expect(
-          tester
-              .widget<CircularProgressIndicator>(
-                  find.byType(CircularProgressIndicator))
-              .color,
-          const Color(0xFF174273));
+        tester
+            .widget<CircularProgressIndicator>(
+              find.byType(CircularProgressIndicator),
+            )
+            .color,
+        const Color(0xFF174273),
+      );
       handle.dispose();
     });
   });
@@ -90,8 +97,10 @@ void main() {
       expect(find.byIcon(Icons.error_outline_rounded), findsOneWidget);
       await tester.tap(find.text('Try Again'));
       expect(retries, 1);
-      expect(tester.getSize(find.byType(OutlinedButton)).height,
-          greaterThanOrEqualTo(48));
+      expect(
+        tester.getSize(find.byType(OutlinedButton)).height,
+        greaterThanOrEqualTo(48),
+      );
       await expectAccessible(tester);
       handle.dispose();
     });
@@ -108,8 +117,10 @@ void main() {
         ),
       );
       expect(find.byType(GloveButton), findsOneWidget);
-      expect(tester.getSize(find.byType(GloveButton)).height,
-          greaterThanOrEqualTo(60));
+      expect(
+        tester.getSize(find.byType(GloveButton)).height,
+        greaterThanOrEqualTo(60),
+      );
     });
 
     testWidgets('no Retry without a callback', (tester) async {
@@ -118,8 +129,10 @@ void main() {
     });
 
     test('retry label and callback go together', () {
-      expect(() => ErrorState(title: 'T', message: 'M', onRetry: () {}),
-          throwsAssertionError);
+      expect(
+        () => ErrorState(title: 'T', message: 'M', onRetry: () {}),
+        throwsAssertionError,
+      );
     });
   });
 
@@ -135,8 +148,10 @@ void main() {
         ),
       );
       expect(find.text('Offline. Last updated 2 hr ago.'), findsOneWidget);
-      expect(tester.getSize(find.byType(TextButton)).height,
-          greaterThanOrEqualTo(48));
+      expect(
+        tester.getSize(find.byType(TextButton)).height,
+        greaterThanOrEqualTo(48),
+      );
       await tester.tap(find.text('Retry'));
       expect(retries, 1);
       await expectAccessible(tester);

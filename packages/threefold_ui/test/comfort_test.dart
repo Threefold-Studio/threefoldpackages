@@ -17,12 +17,11 @@ ComfortReading _reading({
   bool reduceTransparency = false,
   bool lowPowerMode = false,
   ThermalLevel thermal = ThermalLevel.nominal,
-}) =>
-    ComfortReading(
-      reduceTransparency: reduceTransparency,
-      lowPowerMode: lowPowerMode,
-      thermal: thermal,
-    );
+}) => ComfortReading(
+  reduceTransparency: reduceTransparency,
+  lowPowerMode: lowPowerMode,
+  thermal: thermal,
+);
 
 TestDefaultBinaryMessenger get _messenger =>
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -49,14 +48,13 @@ Widget _host({
   bool reduceMotion = false,
   bool highContrast = false,
   required Widget child,
-}) =>
-    MediaQuery(
-      data: MediaQueryData(
-        disableAnimations: reduceMotion,
-        highContrast: highContrast,
-      ),
-      child: Directionality(textDirection: TextDirection.ltr, child: child),
-    );
+}) => MediaQuery(
+  data: MediaQueryData(
+    disableAnimations: reduceMotion,
+    highContrast: highContrast,
+  ),
+  child: Directionality(textDirection: TextDirection.ltr, child: child),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -114,11 +112,13 @@ void main() {
 
   group('DeviceComfort', () {
     test('start reads the phone through the host API', () async {
-      _mockRead(() => _reading(
-            reduceTransparency: true,
-            lowPowerMode: true,
-            thermal: ThermalLevel.serious,
-          ));
+      _mockRead(
+        () => _reading(
+          reduceTransparency: true,
+          lowPowerMode: true,
+          thermal: ThermalLevel.serious,
+        ),
+      );
       final comfort = DeviceComfort();
       var notified = 0;
       comfort.addListener(() => notified++);
@@ -165,13 +165,15 @@ void main() {
       comfort.dispose();
     });
 
-    test('no platform side (tests, a missing plugin): every signal off',
-        () async {
-      final comfort = DeviceComfort();
-      await comfort.start();
-      expect(comfort.value, ComfortSignals.none);
-      comfort.dispose();
-    });
+    test(
+      'no platform side (tests, a missing plugin): every signal off',
+      () async {
+        final comfort = DeviceComfort();
+        await comfort.start();
+        expect(comfort.value, ComfortSignals.none);
+        comfort.dispose();
+      },
+    );
 
     test('a platform error keeps every signal off', () async {
       _messenger.setMockMessageHandler(_readChannel, (_) async {
@@ -268,27 +270,36 @@ void main() {
   group('Comfort.of', () {
     testWidgets('all off with no Comfort above', (tester) async {
       late ComfortSignals seen;
-      await tester.pumpWidget(_host(
-        child: Builder(builder: (context) {
-          seen = Comfort.of(context);
-          return const SizedBox();
-        }),
-      ));
+      await tester.pumpWidget(
+        _host(
+          child: Builder(
+            builder: (context) {
+              seen = Comfort.of(context);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
       expect(seen, ComfortSignals.none);
       expect(seen.preferSimpleEffects, isFalse);
     });
 
-    testWidgets('Reduce Motion and Increase Contrast come from MediaQuery',
-        (tester) async {
+    testWidgets('Reduce Motion and Increase Contrast come from MediaQuery', (
+      tester,
+    ) async {
       late ComfortSignals seen;
-      await tester.pumpWidget(_host(
-        reduceMotion: true,
-        highContrast: true,
-        child: Builder(builder: (context) {
-          seen = Comfort.of(context);
-          return const SizedBox();
-        }),
-      ));
+      await tester.pumpWidget(
+        _host(
+          reduceMotion: true,
+          highContrast: true,
+          child: Builder(
+            builder: (context) {
+              seen = Comfort.of(context);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
       expect(seen.reduceMotion, isTrue);
       expect(seen.highContrast, isTrue);
       expect(seen.preferSimpleEffects, isTrue);
@@ -301,16 +312,20 @@ void main() {
       await tester.runAsync(comfort.start);
       var builds = 0;
       late ComfortSignals seen;
-      await tester.pumpWidget(_host(
-        child: Comfort(
-          comfort: comfort,
-          child: Builder(builder: (context) {
-            builds++;
-            seen = Comfort.of(context);
-            return Text(seen.preferSimpleEffects ? 'solid' : 'glass');
-          }),
+      await tester.pumpWidget(
+        _host(
+          child: Comfort(
+            comfort: comfort,
+            child: Builder(
+              builder: (context) {
+                builds++;
+                seen = Comfort.of(context);
+                return Text(seen.preferSimpleEffects ? 'solid' : 'glass');
+              },
+            ),
+          ),
         ),
-      ));
+      );
       expect(find.text('glass'), findsOneWidget);
       await _sendChange(_reading(lowPowerMode: true));
       await tester.pump();
@@ -321,22 +336,26 @@ void main() {
       comfort.dispose();
     });
 
-    testWidgets('a fixed DeviceComfort drives previews and tests',
-        (tester) async {
+    testWidgets('a fixed DeviceComfort drives previews and tests', (
+      tester,
+    ) async {
       final comfort = DeviceComfort.fixed();
-      await tester.pumpWidget(_host(
-        child: Comfort(
-          comfort: comfort,
-          child: Builder(
-            builder: (context) => Text(
-              Comfort.of(context).preferSimpleEffects ? 'solid' : 'glass',
+      await tester.pumpWidget(
+        _host(
+          child: Comfort(
+            comfort: comfort,
+            child: Builder(
+              builder: (context) => Text(
+                Comfort.of(context).preferSimpleEffects ? 'solid' : 'glass',
+              ),
             ),
           ),
         ),
-      ));
+      );
       expect(find.text('glass'), findsOneWidget);
-      comfort
-          .debugSetValue(const ComfortSignals(thermal: ThermalLevel.serious));
+      comfort.debugSetValue(
+        const ComfortSignals(thermal: ThermalLevel.serious),
+      );
       await tester.pump();
       expect(find.text('solid'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());

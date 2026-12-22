@@ -2,7 +2,7 @@
 # R11.57). Swift Package Manager uses threefold_ui/Package.swift instead.
 Pod::Spec.new do |s|
   s.name             = 'threefold_ui'
-  s.version          = '0.3.0'
+  s.version          = '1.0.0'
   s.summary          = 'Threefold Studio shared Flutter widgets and comfort signals.'
   s.description      = 'Reads iOS Reduce Transparency, Low Power Mode and the thermal state for threefold_ui.'
   s.homepage         = 'https://github.com/Threefold-Studio/threefoldpackages'

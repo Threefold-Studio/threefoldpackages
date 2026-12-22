@@ -85,9 +85,9 @@ abstract interface class FeelSoundPlayer {
 /// loads the saved values, passes them in, and saves them when this
 /// notifies.
 class FeelSettings extends ChangeNotifier {
-  FeelSettings({bool sounds = false, bool haptics = true})
-      : _sounds = sounds,
-        _haptics = haptics;
+  // Private named formals (Dart 3.12): callers still pass `sounds:` and
+  // `haptics:`.
+  FeelSettings({this._sounds = false, this._haptics = true});
 
   bool _sounds;
   bool _haptics;
@@ -139,13 +139,13 @@ class Feel {
   }
 
   static Future<void> _haptic(FeelHaptic haptic) => switch (haptic) {
-        FeelHaptic.none => Future<void>.value(),
-        FeelHaptic.selection => HapticFeedback.selectionClick(),
-        FeelHaptic.light => HapticFeedback.lightImpact(),
-        FeelHaptic.medium => HapticFeedback.mediumImpact(),
-        FeelHaptic.heavy => HapticFeedback.heavyImpact(),
-        FeelHaptic.success => HapticFeedback.successNotification(),
-        FeelHaptic.warning => HapticFeedback.warningNotification(),
-        FeelHaptic.error => HapticFeedback.errorNotification(),
-      };
+    FeelHaptic.none => Future<void>.value(),
+    FeelHaptic.selection => HapticFeedback.selectionClick(),
+    FeelHaptic.light => HapticFeedback.lightImpact(),
+    FeelHaptic.medium => HapticFeedback.mediumImpact(),
+    FeelHaptic.heavy => HapticFeedback.heavyImpact(),
+    FeelHaptic.success => HapticFeedback.successNotification(),
+    FeelHaptic.warning => HapticFeedback.warningNotification(),
+    FeelHaptic.error => HapticFeedback.errorNotification(),
+  };
 }

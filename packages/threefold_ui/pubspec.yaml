@@ -5,17 +5,20 @@ description: >-
   states, motion and feel helpers, and the comfort signals Flutter does not
   give (Reduce Transparency, Low Power Mode, a hot phone). No brand baked in;
   apps pass their own text and colours.
-version: 0.3.0
+version: 1.0.0
 publish_to: none
 repository: https://github.com/Threefold-Studio/threefoldpackages
 
 environment:
-  sdk: ">=3.11.0 <4.0.0"
-  flutter: ">=3.41.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  # Material for Flutter 3.47 and later (SOP R1.5); the framework's
+  # package:flutter/material.dart is deprecated.
+  material_ui: ^1.14.0
   # Imported by the pigeon-generated code; ships with the Flutter SDK.
   meta: ^1.11.0
 

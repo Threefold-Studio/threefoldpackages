@@ -1,6 +1,5 @@
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:threefold_ui/threefold_ui.dart';
 
 import 'helpers.dart';
@@ -29,10 +28,14 @@ void main() {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(MaterialApp(home: explainer()));
     expect(find.text('Turn on notifications'), findsOneWidget);
-    expect(find.text('We tell you when the PTO posts something urgent.'),
-        findsOneWidget);
-    expect(find.text('Notifications are off for this app in Settings.'),
-        findsNothing);
+    expect(
+      find.text('We tell you when the PTO posts something urgent.'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Notifications are off for this app in Settings.'),
+      findsNothing,
+    );
     expect(
       tester.getSemantics(find.text('Turn on notifications')),
       matchesSemantics(label: 'Turn on notifications', isHeader: true),
@@ -41,8 +44,10 @@ void main() {
     final main = find.widgetWithText(GloveButton, 'Turn On Notifications');
     expect(tester.getSize(main).height, greaterThanOrEqualTo(60));
     expect(find.bySemanticsLabel('Turn On Notifications'), findsOneWidget);
-    expect(tester.getSize(find.widgetWithText(GloveButton, 'Not Now')).height,
-        greaterThanOrEqualTo(60));
+    expect(
+      tester.getSize(find.widgetWithText(GloveButton, 'Not Now')).height,
+      greaterThanOrEqualTo(60),
+    );
     await expectAccessible(tester);
 
     await tester.tap(main);
@@ -51,19 +56,23 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('denied forever shows Open Settings instead of the prompt',
-      (tester) async {
+  testWidgets('denied forever shows Open Settings instead of the prompt', (
+    tester,
+  ) async {
     await tester.pumpWidget(MaterialApp(home: explainer(deniedForever: true)));
     expect(find.text('Turn On Notifications'), findsNothing);
     expect(find.text('Open Settings'), findsOneWidget);
-    expect(find.text('Notifications are off for this app in Settings.'),
-        findsOneWidget);
+    expect(
+      find.text('Notifications are off for this app in Settings.'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Open Settings'));
     expect([allow, settings], [0, 1]);
   });
 
-  testWidgets('Not Now is optional, and nothing fires on its own',
-      (tester) async {
+  testWidgets('Not Now is optional, and nothing fires on its own', (
+    tester,
+  ) async {
     await tester.pumpWidget(MaterialApp(home: explainer(withNotNow: false)));
     await tester.pumpAndSettle();
     expect(find.text('Not Now'), findsNothing);
@@ -74,25 +83,33 @@ void main() {
   testWidgets('takes the app colours', (tester) async {
     const ink = Color(0xFFCAD1D8);
     const button = Color(0xFF00C25C);
-    await tester.pumpWidget(MaterialApp(
-      home: PermissionExplainerScreen(
-        backgroundColor: const Color(0xFF1C1B1A),
-        explainer: PermissionExplainer(
-          headline: 'H',
-          reason: 'R',
-          allowLabel: 'Allow',
-          onAllow: () {},
-          onOpenSettings: () {},
-          textColor: ink,
-          buttonColor: button,
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PermissionExplainerScreen(
+          backgroundColor: const Color(0xFF1C1B1A),
+          explainer: PermissionExplainer(
+            headline: 'H',
+            reason: 'R',
+            allowLabel: 'Allow',
+            onAllow: () {},
+            onOpenSettings: () {},
+            textColor: ink,
+            buttonColor: button,
+          ),
         ),
       ),
-    ));
+    );
     expect(tester.widget<Text>(find.text('H')).style!.color, ink);
-    expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
-        const Color(0xFF1C1B1A));
-    final material = tester.widget<Material>(find.descendant(
-        of: find.byType(FilledButton), matching: find.byType(Material)));
+    expect(
+      tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
+      const Color(0xFF1C1B1A),
+    );
+    final material = tester.widget<Material>(
+      find.descendant(
+        of: find.byType(FilledButton),
+        matching: find.byType(Material),
+      ),
+    );
     expect(material.color, button);
   });
 
@@ -100,10 +117,12 @@ void main() {
     tester.view.physicalSize = const Size(320, 480);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MediaQuery(
-      data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-      child: MaterialApp(home: explainer(deniedForever: true)),
-    ));
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+        child: MaterialApp(home: explainer(deniedForever: true)),
+      ),
+    );
     expect(tester.takeException(), isNull);
   });
 
