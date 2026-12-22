@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+The comfort signals Flutter does not give (SOP R11.37, R11.41, R11.57). threefold_ui is now a Flutter plugin with an iOS (Swift) and Android (Kotlin) side, generated with `pigeon` from `pigeons/comfort_signals.dart`. Apps need no setup beyond `flutter pub get`; nothing is asked of the person and no permission is needed.
+
+- `DeviceComfort`: reads iOS Reduce Transparency, Low Power Mode (Android Battery Saver) and the thermal state when started, whenever the phone reports a change, and when the app returns to the foreground. Android has no Reduce Transparency setting, so it always reads false there; Android before 10 (API 29) always reads a nominal thermal state. Every signal stays off on other platforms and in widget tests. `DeviceComfort.fixed` and `debugSetValue` drive tests and previews without the platform.
+- `Comfort` and `Comfort.of`: put the app's `DeviceComfort` in the tree; `Comfort.of(context)` returns `ComfortSignals` with the phone signals plus Reduce Motion (through `Motion.enabled`) and Increase Contrast from `MediaQuery`.
+- `ComfortSignals`: `preferSimpleEffects` (Reduce Motion, Reduce Transparency, Low Power Mode or a hot phone: every glass, blur, shader, particle, 3D and video effect uses its solid or still version), `preferSolidSurfaces` (the same plus Increase Contrast, R11.58), `hot` (thermal serious or critical) and each flag on its own. `ThermalLevel` has iOS's four steps; Android's seven statuses are folded into them.
+- New dependency: `meta` (ships with the Flutter SDK). The iOS side needs iOS 15 or later and supports both Swift Package Manager and CocoaPods; the Android side needs API 24 or later.
+
 ## 0.2.0
 
 Motion and feel helpers for the app toolkit (SOP R11.53, R11.54, R11.57). Built on the widgets and services layers only, so they need neither Material nor material_ui.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+No changes; released together with threefold_ui 0.3.0.
+
 ## 0.2.0
 
 No changes; released together with threefold_ui 0.2.0.
