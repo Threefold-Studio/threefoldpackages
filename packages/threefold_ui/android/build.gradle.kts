@@ -1,6 +1,6 @@
 // Android side of threefold_ui: the comfort signals (SOP R11.57).
 group = "co.threefoldstudio.threefold_ui"
-version = "1.0.0"
+version = "1.1.0"
 
 buildscript {
     val kotlinVersion = "2.4.20"

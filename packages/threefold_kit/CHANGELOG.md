@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+No changes; released together with threefold_ui 1.1.0, which adds the iPhone Duo window placement and navigation (SOP R11.65).
+
 ## 1.0.0
 
 No changes; released together with threefold_ui 1.0.0, which moved to `package:material_ui`. This package does not use Material, so apps can take 1.0.0 on any Flutter it supported before.
