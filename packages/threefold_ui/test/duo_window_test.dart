@@ -154,6 +154,38 @@ void main() {
       });
     }
 
+    for (final side in [NavSide.left, NavSide.right]) {
+      testWidgets(
+        'right-to-left text keeps the rail on its screen edge (${side.name})',
+        (tester) async {
+          await tester.pumpWidget(
+            DuoScope(
+              window: DuoWindow.fixed(DuoPlacement(isDuo: true, side: side)),
+              child: MaterialApp(
+                builder: (context, child) => Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: child!,
+                ),
+                home: DuoNavScaffold(
+                  destinations: _destinations,
+                  selectedIndex: 0,
+                  onDestinationSelected: (_) {},
+                  body: const TextField(key: Key('typed')),
+                ),
+              ),
+            ),
+          );
+          final rail = tester.getCenter(find.byType(NavigationRail)).dx;
+          final body = tester.getCenter(find.byKey(const Key('typed'))).dx;
+          if (side == NavSide.right) {
+            expect(rail, greaterThan(body));
+          } else {
+            expect(rail, lessThan(body));
+          }
+        },
+      );
+    }
+
     testWidgets('the body keeps its typed text when the rail moves', (
       tester,
     ) async {

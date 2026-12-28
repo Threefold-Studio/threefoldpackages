@@ -91,14 +91,25 @@ class _DuoNavScaffoldState extends State<DuoNavScaffold> {
       const VerticalDivider(width: 1),
       Expanded(child: body),
     ];
+    // The side is a physical screen edge from iOS, so the row is laid out
+    // left to right whatever the language; each child keeps the app's own
+    // text direction.
+    final textDirection = Directionality.of(context);
     return Scaffold(
       appBar: widget.appBar,
       body: SafeArea(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: placement.railOnRight
-              ? children.reversed.toList()
-              : children,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final child
+                  in placement.railOnRight
+                      ? children.reversed.toList()
+                      : children)
+                Directionality(textDirection: textDirection, child: child),
+            ],
+          ),
         ),
       ),
     );

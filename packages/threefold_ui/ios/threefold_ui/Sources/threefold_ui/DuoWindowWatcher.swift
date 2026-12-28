@@ -7,11 +7,13 @@ import UIKit
 
 final class DuoWindowWatcher: NSObject, DuoWindowHostApi {
   private let flutterApi: DuoWindowFlutterApi
+  private let messenger: FlutterBinaryMessenger
   private var observers: [NSObjectProtocol] = []
   private var geometry: [NSKeyValueObservation] = []
   private var last: DuoReading?
 
   init(messenger: FlutterBinaryMessenger) {
+    self.messenger = messenger
     flutterApi = DuoWindowFlutterApi(binaryMessenger: messenger)
     super.init()
     let names: [Notification.Name] = [
@@ -72,11 +74,20 @@ final class DuoWindowWatcher: NSObject, DuoWindowHostApi {
     Self.reading(for: flutterWindow())
   }
 
-  /// The window Flutter draws in: the key window of the foremost scene.
-  /// Never UIScreen.main, which Apple advises against on a phone with two
-  /// displays.
+  /// The window this Flutter instance draws in: the window whose
+  /// FlutterViewController runs on this plugin's engine, so an app with two
+  /// windows reads each one's own side. Falls back to the key window of the
+  /// foremost scene. Never UIScreen.main, which Apple advises against on a
+  /// phone with two displays.
   private func flutterWindow() -> UIWindow? {
     let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    for scene in scenes {
+      for window in scene.windows {
+        if let root = window.rootViewController, hostsThisEngine(root) {
+          return window
+        }
+      }
+    }
     let order: [UIScene.ActivationState] = [.foregroundActive, .foregroundInactive, .background]
     for state in order {
       for scene in scenes where scene.activationState == state {
@@ -88,17 +99,34 @@ final class DuoWindowWatcher: NSObject, DuoWindowHostApi {
     return nil
   }
 
+  private func hostsThisEngine(_ controller: UIViewController) -> Bool {
+    if let flutter = controller as? FlutterViewController {
+      let engine: FlutterEngine? = flutter.engine
+      if let engineMessenger = engine?.binaryMessenger,
+        (engineMessenger as AnyObject) === (messenger as AnyObject)
+      {
+        return true
+      }
+    }
+    if let presented = controller.presentedViewController, hostsThisEngine(presented) {
+      return true
+    }
+    return controller.children.contains { hostsThisEngine($0) }
+  }
+
   /// The screen, not the window, tells an iPhone Duo display apart: its
   /// shorter side is 466 or 669 points, wider than any other iPhone's 440,
-  /// even when the app's own window is only half the screen. The side comes
-  /// from the window's frame in that screen's coordinates.
+  /// even when the app's own window is only half the screen. Only the phone
+  /// idiom counts, so an iPad is never taken for a Duo. The side comes from
+  /// the window's frame in that screen's coordinates.
   static func reading(for window: UIWindow?) -> DuoReading {
     guard let window = window, let scene = window.windowScene else {
       return DuoReading(duoDisplay: false, side: .full)
     }
     let screen = scene.screen
     let bounds = screen.bounds
-    let duo = min(bounds.width, bounds.height) >= 460
+    let phone = scene.traitCollection.userInterfaceIdiom == .phone
+    let duo = phone && min(bounds.width, bounds.height) >= 460
     let frame = window.convert(window.bounds, to: screen.coordinateSpace)
     let tolerance: CGFloat = 1
     let touchesLeft = frame.minX <= bounds.minX + tolerance
