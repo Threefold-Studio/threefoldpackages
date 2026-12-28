@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+iPhone Duo side navigation (SOP R11.65, version 1.120). On the iPhone Duo the navigation bar is a side rail on both displays, on the left by default and on the app's outer edge in split screen. Every other phone keeps the bottom bar. No existing API changed.
+
+- `DuoWindow` and `DuoScope`: on iOS, reads whether the app is on an iPhone Duo display (the screen's shorter side is 460 points or more, so it works even when the app's window is half the screen) and which side of the screen its window is on. The side comes from the window's frame in its own `UIWindowScene` screen's coordinates, never `UIScreen.main`. It is read again when the scene's geometry changes (iOS 16 and later), when the window's size changes and when the app returns to the foreground. Android, other platforms and widget tests read `DuoPlacement.none`. `DuoWindow.fixed` and `debugSetValue` drive tests and previews.
+- `DuoPlacement` (`isDuo`, `side`, `railOnRight`) and `NavSide` (`full`, `left`, `right`).
+- `DuoNavScaffold` with `DuoNavDestination`: a `NavigationBar` at the bottom off the Duo, and a `NavigationRail` on the Duo, which moves to the right on the right side of split screen. The body keeps its state when the rail moves (R11.62).
+- Generated with `pigeon` from `pigeons/duo_window.dart` (Dart and Swift only; there is no Android side). The Swift error class is `DuoWindowPigeonError`, so it does not clash with the comfort signals' `PigeonError`.
+
 ## 1.0.0
 
 Breaking: threefold_ui is built on `package:material_ui` (SOP R1.5). Apps must use `material_ui` (its `MaterialApp`, `Scaffold` and `Theme`) and Flutter 3.47 or later (Dart 3.13 or later). Apps not ready stay on v0.3.0.

@@ -1,6 +1,7 @@
 // The iOS side of the comfort signals (SOP R11.57): Reduce Transparency, Low
 // Power Mode and the thermal state, read on request and pushed to Dart
-// whenever one changes.
+// whenever one changes. It also starts the iPhone Duo window placement
+// (SOP R11.65, DuoWindowWatcher.swift).
 import Flutter
 import UIKit
 
@@ -8,10 +9,12 @@ public class ThreefoldUiPlugin: NSObject, FlutterPlugin, ComfortSignalsHostApi {
   private let messenger: FlutterBinaryMessenger
   private let flutterApi: ComfortSignalsFlutterApi
   private var observers: [NSObjectProtocol] = []
+  private let duoWindow: DuoWindowWatcher
 
   init(messenger: FlutterBinaryMessenger) {
     self.messenger = messenger
     self.flutterApi = ComfortSignalsFlutterApi(binaryMessenger: messenger)
+    self.duoWindow = DuoWindowWatcher(messenger: messenger)
     super.init()
     let names: [Notification.Name] = [
       UIAccessibility.reduceTransparencyStatusDidChangeNotification,
@@ -31,6 +34,7 @@ public class ThreefoldUiPlugin: NSObject, FlutterPlugin, ComfortSignalsHostApi {
   public static func register(with registrar: FlutterPluginRegistrar) {
     let instance = ThreefoldUiPlugin(messenger: registrar.messenger())
     ComfortSignalsHostApiSetup.setUp(binaryMessenger: registrar.messenger(), api: instance)
+    DuoWindowHostApiSetup.setUp(binaryMessenger: registrar.messenger(), api: instance.duoWindow)
     registrar.publish(instance)
   }
 
@@ -38,6 +42,8 @@ public class ThreefoldUiPlugin: NSObject, FlutterPlugin, ComfortSignalsHostApi {
     observers.forEach { NotificationCenter.default.removeObserver($0) }
     observers.removeAll()
     ComfortSignalsHostApiSetup.setUp(binaryMessenger: messenger, api: nil)
+    duoWindow.stop()
+    DuoWindowHostApiSetup.setUp(binaryMessenger: messenger, api: nil)
   }
 
   func read() throws -> ComfortReading {
