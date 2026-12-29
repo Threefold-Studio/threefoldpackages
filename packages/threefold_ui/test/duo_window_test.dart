@@ -186,6 +186,36 @@ void main() {
       );
     }
 
+    testWidgets('upright on the inner display the page keeps 600 points', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(669, 951) * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        DuoScope(
+          window: DuoWindow.fixed(const DuoPlacement(isDuo: true)),
+          child: MaterialApp(
+            home: DuoNavScaffold(
+              destinations: _destinations,
+              selectedIndex: 0,
+              onDestinationSelected: (_) {},
+              body: const SizedBox.expand(key: Key('page')),
+            ),
+          ),
+        ),
+      );
+      expect(
+        tester.getSize(find.byType(NavigationRail)).width,
+        lessThanOrEqualTo(68),
+      );
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.getSize(find.byKey(const Key('page'))).width,
+        greaterThanOrEqualTo(600),
+      );
+    });
+
     testWidgets('the body keeps its typed text when the rail moves', (
       tester,
     ) async {

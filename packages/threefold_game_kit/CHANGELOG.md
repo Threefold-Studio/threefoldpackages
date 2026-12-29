@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+No changes; released with threefold_ui 1.1.1.
+
 ## 1.1.0
 
 No changes; released together with threefold_ui 1.1.0, which adds the iPhone Duo window placement and navigation (SOP R11.65).

@@ -44,6 +44,10 @@ class DuoNavScaffold extends StatefulWidget {
   final PreferredSizeWidget? appBar;
   final DuoPlacement? placement;
 
+  /// Width of the side rail on the iPhone Duo (SOP R11.65): at most 68
+  /// points, with a 1 point divider beside it.
+  static const double railWidth = 68;
+
   @override
   State<DuoNavScaffold> createState() => _DuoNavScaffoldState();
 }
@@ -73,7 +77,11 @@ class _DuoNavScaffoldState extends State<DuoNavScaffold> {
         ),
       );
     }
+    // R11.65 (SOP 1.121): at most 68 points plus a 1 point divider, so the
+    // iPhone Duo's inner display held upright (669 points) leaves the page
+    // 600 and its wide layout (R11.61).
     final rail = NavigationRail(
+      minWidth: DuoNavScaffold.railWidth,
       selectedIndex: widget.selectedIndex,
       onDestinationSelected: widget.onDestinationSelected,
       labelType: NavigationRailLabelType.all,
@@ -82,12 +90,20 @@ class _DuoNavScaffoldState extends State<DuoNavScaffold> {
           NavigationRailDestination(
             icon: d.icon,
             selectedIcon: d.selectedIcon,
-            label: Text(d.label),
+            label: Text(
+              d.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+            ),
           ),
       ],
     );
     final children = <Widget>[
-      rail,
+      SizedBox(
+        width: DuoNavScaffold.railWidth,
+        child: ClipRect(child: rail),
+      ),
       const VerticalDivider(width: 1),
       Expanded(child: body),
     ];
