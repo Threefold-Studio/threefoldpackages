@@ -5,7 +5,7 @@ description: >-
   states, motion and feel helpers, and the comfort signals Flutter does not
   give (Reduce Transparency, Low Power Mode, a hot phone). No brand baked in;
   apps pass their own text and colours.
-version: 1.1.0
+version: 1.1.1
 publish_to: none
 repository: https://github.com/Threefold-Studio/threefoldpackages
 

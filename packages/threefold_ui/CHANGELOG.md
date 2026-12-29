@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+`DuoNavScaffold` keeps its rail at 68 points (`DuoNavScaffold.railWidth`) beside a 1 point divider, as SOP 1.121 R11.65 requires, so the iPhone Duo inner display held upright (669 points) leaves the page 600 and its wide layout (R11.61). The 80 point default left 588.
+
 ## 1.1.0
 
 iPhone Duo side navigation (SOP R11.65, version 1.120). On the iPhone Duo the navigation bar is a side rail on both displays, on the left by default and on the app's outer edge in split screen. Every other phone keeps the bottom bar. No existing API changed.
